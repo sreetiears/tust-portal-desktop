@@ -1,8 +1,5 @@
 use std::os::windows::process::CommandExt;
 use std::process::Command;
-use std::sync::Mutex;
-
-static REGISTRY_MUTEX: Mutex<()> = Mutex::new(());
 
 pub fn is_enabled() -> bool {
     match Command::new("reg")
@@ -47,6 +44,9 @@ pub fn set_enabled(enabled: bool) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Mutex;
+
+    static REGISTRY_MUTEX: Mutex<()> = Mutex::new(());
 
     fn cleanup() {
         let _ = Command::new("reg")
